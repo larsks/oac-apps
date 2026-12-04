@@ -59,10 +59,12 @@ fileIntegrity:
     # the tenants are (MOC-issues #858). A toleration for a taint no node
     # carries does nothing, so this is safe on clusters without the taint.
     - {key: nvidia.com/gpu.product, operator: Exists, effect: NoSchedule}
-  # -- Grace period setting for file integrity.
+  # -- Seconds to wait after the AIDE daemon starts on a node before the first
+  # integrity scan, giving the node time to finish booting.
   # @section -- File integrity
   gracePeriod: 900
-  # -- Max backups setting for file integrity.
+  # -- Number of AIDE database backups the operator retains for this
+  # FileIntegrity instance.
   # @section -- File integrity
   maxBackups: 5
   # -- Paths AIDE should not watch, added to the operator's default config

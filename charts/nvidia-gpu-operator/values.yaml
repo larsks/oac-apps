@@ -43,20 +43,23 @@ clusterPolicy:
     # -- Disable on clusters where the NVIDIA driver is pre-installed on the host.
     # @section -- Cluster policy
     enabled: true
-    # -- Whether auto upgrade is enabled for driver.
+    # -- Whether the GPU operator upgrades the NVIDIA driver automatically when
+    # a new version is available.
     # @section -- Cluster policy
     autoUpgrade: true
-    # -- Max parallel upgrades setting for driver.
+    # -- Maximum number of nodes upgraded in parallel during a driver upgrade.
     # @section -- Cluster policy
     maxParallelUpgrades: 1
-    # -- Max unavailable setting for driver.
+    # -- Maximum number or percentage of nodes that may be unavailable during a
+    # driver upgrade, written as a string, e.g. `25%`.
     # @section -- Cluster policy
     maxUnavailable: 25%
   # -- "single" exposes one MIG profile per node; "mixed" exposes all of them.
   # @default -- See the individual settings below.
   # @section -- Cluster policy
   mig:
-    # -- Strategy setting for mig.
+    # -- MIG strategy: `single` exposes one MIG profile per node; `mixed`
+    # exposes all profiles. Only relevant on MIG-capable GPUs.
     # @section -- Cluster policy
     strategy: single
   # -- Settings for dcgm exporter.

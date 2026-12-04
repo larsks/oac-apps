@@ -23,7 +23,9 @@ aws:
 # @default -- See the individual settings below.
 # @section -- Letsencrypt
 letsencrypt:
-  # -- Server setting for letsencrypt.
+  # -- ACME directory URL used by the Let's Encrypt Issuer. Defaults to the
+  # staging endpoint; use the production directory before issuing the real
+  # certificate.
   # @section -- Letsencrypt
   server: https://acme-staging-v02.api.letsencrypt.org/directory
   # -- Contact email registered for certificate expiry and revocation notices.
@@ -39,7 +41,9 @@ certManager:
   # -- Namespace where the object-storage-certificate resources are created.
   # @section -- Cert manager
   namespace: cert-manager
-  # -- Service account name setting for cert manager.
+  # -- cert-manager controller ServiceAccount granted permission to mint tokens
+  # for the object-storage-certificate ServiceAccount, so the Route53 DNS-01
+  # solver can authenticate to AWS.
   # @section -- Cert manager
   serviceAccountName: cert-manager
 
@@ -47,7 +51,8 @@ certManager:
 # @default -- See the individual settings below.
 # @section -- Certificate
 certificate:
-  # -- Dns name setting for certificate.
+  # -- DNS name the certificate is issued for; it must be in the Route53 hosted
+  # zone and be the name clients use.
   # @section -- Certificate
   dnsName: storage.massopen.cloud
   # -- Name of the Kubernetes Secret holding certificate credentials.
@@ -78,6 +83,7 @@ pushSecret:
     # -- Name of secret store.
     # @section -- Push secret
     name: aws-secrets-manager
-    # -- Kind setting for secret store.
+    # -- Kind of the secret store that receives the certificate:
+    # `ClusterSecretStore` (default) or `SecretStore`.
     # @section -- Push secret
     kind: ClusterSecretStore

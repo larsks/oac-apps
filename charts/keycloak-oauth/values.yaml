@@ -41,7 +41,8 @@ externalSecret:
   # -- Kind of secret store that holds the external secret.
   # @section -- External secret
   secretStoreType: ClusterSecretStore
-  # -- Remote property setting for external secret.
+  # -- Property within the Secrets Manager entry that holds the OAuth client
+  # secret, written to remoteRef.property. Defaults to `client_secret`.
   # @section -- External secret
   remoteProperty: client_secret
   # -- Secrets Manager key holding the external secret value.

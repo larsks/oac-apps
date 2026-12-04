@@ -35,5 +35,5 @@ it, and the 2.x trainingoperator it replaces has no such dependency.
 | jobSetOperator | object | See the individual settings below. | The singleton the operator reconciles. It only accepts the name "cluster". |
 | jobSetOperator.name | string | `"cluster"` | Name of job set operator. |
 | jobSetOperator.managementState | string | `"Managed"` | Whether the operator manages job set operator (Managed) or leaves it alone (Unmanaged). |
-| jobSetOperator.logLevel | string | `"Normal"` | Log level setting for job set operator. |
-| jobSetOperator.operatorLogLevel | string | `"Normal"` | Operator log level setting for job set operator. |
+| jobSetOperator.logLevel | string | `"Normal"` | Log level for the JobSet controller manager: `Normal`, `Debug`, `Trace`, or `TraceAll`. Written to JobSetOperator spec.logLevel. |
+| jobSetOperator.operatorLogLevel | string | `"Normal"` | Log level for the JobSet operator itself: `Normal`, `Debug`, `Trace`, or `TraceAll`. Written to JobSetOperator spec.operatorLogLevel. |

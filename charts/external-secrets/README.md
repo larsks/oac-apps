@@ -29,7 +29,7 @@ External Secrets Operator with ClusterSecretStore configurations
 | clustersecretstores.aws.enabled | bool | `true` | Whether aws is enabled. |
 | clustersecretstores.aws.region | string | `"us-east-1"` | AWS region used by aws. |
 | clustersecretstores.aws.roleArn | string | `""` | IAM role ARN assumed by aws. |
-| clustersecretstores.aws.conditions | list | `[]` | Conditions setting for aws. |
+| clustersecretstores.aws.conditions | list | `[]` | Optional ClusterSecretStore conditions that restrict which namespaces may use this store. Entries are passed through verbatim to the External Secrets Operator; empty allows all namespaces. |
 | clustersecretstores.openshift-config | object | See the individual settings below. | Settings for openshift config. |
 | clustersecretstores.openshift-config.enabled | bool | `false` | Whether openshift config is enabled. |
 

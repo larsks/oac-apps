@@ -9,7 +9,8 @@ defaultQuota:
   # @default -- See the individual settings below.
   # @section -- Default quota
   hard:
-    # -- Pods setting for hard.
+    # -- Maximum number of pods per project namespace (ResourceQuota
+    # hard.pods).
     # @section -- Default quota
     pods: "20"
     # -- CPU request for hard.
@@ -24,13 +25,16 @@ defaultQuota:
     # -- Memory limit for hard.
     # @section -- Default quota
     limits.memory: "40Gi"
-    # -- Storage setting for requests.
+    # -- Total storage that PVCs in a project namespace may request
+    # (requests.storage).
     # @section -- Default quota
     requests.storage: "100Gi"
-    # -- Com/gpu setting for nvidia.
+    # -- Maximum NVIDIA GPUs pods may request in a project namespace
+    # (requests.nvidia.com/gpu). Default 0 blocks GPUs unless the project
+    # overrides the quota.
     # @section -- Default quota
     requests.nvidia.com/gpu: "0"
-    # -- Persistentvolumeclaims setting for hard.
+    # -- Maximum number of PersistentVolumeClaims per project namespace.
     # @section -- Default quota
     persistentvolumeclaims: "20"
 

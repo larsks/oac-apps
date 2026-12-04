@@ -34,19 +34,19 @@ on its StorageClass, the one FlashBlade class a compliant cluster has.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| imagePullSecrets | list | `[]` | Image pull secrets setting for nfs tls. |
+| imagePullSecrets | list | `[]` | Image pull secrets for the tlshd DaemonSet, as a list of `{name: <secret>}` entries in the release namespace. |
 
 ### Ca
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | ca | object | See the individual settings below. | Trust anchor for the storage server's TLS certificate. Exactly one of:   inline:            PEM text; this chart creates the ConfigMap.   existingConfigMap: a ConfigMap already in the namespace (any *.crt keys).   externalSecret:    pull the PEM from the secret store into a Secret. The FlashBlade certificate names the data VIP, so it does not belong in a public repo: prefer externalSecret. |
-| ca.inline | string | `""` | Inline setting for ca. |
-| ca.existingConfigMap | string | `""` | Existing config map setting for ca. |
+| ca.inline | string | `""` | PEM-encoded CA bundle for the storage server certificate; the chart creates a ConfigMap from it. Set exactly one of `ca.inline`, `ca.existingConfigMap`, or `ca.externalSecret.remoteKey`. |
+| ca.existingConfigMap | string | `""` | Name of an existing ConfigMap in the release namespace containing the CA bundle as `*.crt` keys. Set exactly one of `ca.inline`, `ca.existingConfigMap`, or `ca.externalSecret.remoteKey`. |
 | ca.externalSecret | object | See the individual settings below. | Settings for external secret. |
 | ca.externalSecret.secretStore | string | `"aws-secrets-manager"` | Secret store that holds external secret credentials. |
 | ca.externalSecret.remoteKey | string | `""` | Secrets Manager key holding the external secret value. |
-| ca.externalSecret.property | string | `""` | Property setting for external secret. |
+| ca.externalSecret.property | string | `""` | Optional field within the secret-store entry that holds the PEM bundle; omit when the value itself is the PEM. Only used with `ca.externalSecret.remoteKey`. |
 
 ### Resources
 

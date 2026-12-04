@@ -168,7 +168,10 @@ forwarder:
 # @default -- See the individual settings below.
 # @section -- Audit writers
 auditWriters:
-  # -- List of clusters used by the chart.
+  # -- Names of ACM managed clusters, in `clusterSet`, that forward audit logs
+  # to this hub's LokiStack. Each gets a service account with write access to
+  # the audit tenant, and an ACM policy copies its token and the hub ingress CA
+  # into the cluster's logging namespace.
   # @section -- Audit writers
   clusters: []
   # -- ACM ManagedClusterSet the cluster belongs to.

@@ -30,7 +30,7 @@ Install Red Hat OpenShift AI operator
 |-----|------|---------|-------------|
 | rhoaiVersion | int | `2` | Which RHOAI major to install. 3 cannot be reached by upgrading an installed 2, so a cluster only moves this after 2 has been uninstalled from it; see uninstall-rhoai-2x.sh. The two majors differ enough -- DataScienceCluster moved to v2, components were renamed and dropped, OdhDashboardConfig is gone that each has its own templates under templates/v2 and templates/v3, and its own block under dataScienceCluster below. |
 | applicationsNamespace | string | `"redhat-ods-applications"` | Namespace where RHOAI applications run. |
-| enabledHardwareProfiles | list | `[]` | Enabled hardware profiles setting for rhoai. |
+| enabledHardwareProfiles | list | `[]` | Names from `hardwareProfiles` to render as HardwareProfile resources. Empty renders none; names not listed under `hardwareProfiles` are ignored. |
 
 ### Data science cluster
 
@@ -56,7 +56,7 @@ Install Red Hat OpenShift AI operator
 | dataScienceCluster.v2.kserve.serving | object | See the individual settings below. | Settings for serving. |
 | dataScienceCluster.v2.kserve.serving.managementState | string | `"Managed"` | Whether the operator manages serving (Managed) or leaves it alone (Unmanaged). |
 | dataScienceCluster.v2.kserve.serving.name | string | `"knative-serving"` | Name of serving. |
-| dataScienceCluster.v2.kserve.serving.certificateType | string | `"SelfSigned"` | Certificate type setting for serving. |
+| dataScienceCluster.v2.kserve.serving.certificateType | string | `"SelfSigned"` | Certificate type for the KServe ingress gateway, written to spec.components.kserve.serving.ingressGateway.certificate.type, e.g. `SelfSigned` or `OpenshiftDefaultIngress`. |
 | dataScienceCluster.v2.modelregistry | object | See the individual settings below. | Settings for modelregistry. |
 | dataScienceCluster.v2.modelregistry.registriesNamespace | string | `"rhoai-model-registries"` | Set even when modelregistry is Removed; the CRD requires the field. |
 | dataScienceCluster.v3 | object | See the individual settings below. | RHOAI 3.x. Components take Managed or Removed, except kueue; see below. |
@@ -79,23 +79,23 @@ Install Red Hat OpenShift AI operator
 | dataScienceCluster.v3.components.trustyai | string | `"Managed"` | RHOAI component trustyai: Managed deploys and manages it, Removed leaves it out. |
 | dataScienceCluster.v3.components.workbenches | string | `"Managed"` | RHOAI component workbenches: Managed deploys and manages it, Removed leaves it out. |
 | dataScienceCluster.v3.aigateway | object | See the individual settings below. | Settings for aigateway. |
-| dataScienceCluster.v3.aigateway.batchGateway | string | `"Removed"` | Batch gateway setting for aigateway. |
+| dataScienceCluster.v3.aigateway.batchGateway | string | `"Removed"` | Management state of the AI Gateway batch gateway component: `Managed` or `Removed`. |
 | dataScienceCluster.v3.kserve | object | See the individual settings below. | Settings for kserve. |
 | dataScienceCluster.v3.kserve.rawDeploymentServiceConfig | string | `"Headless"` | 3.x dropped Serverless, so there is no deployment mode to choose and no knative stack to configure: RawDeployment is the only mode. |
-| dataScienceCluster.v3.kserve.nim | string | `"Managed"` | Nim setting for kserve. |
+| dataScienceCluster.v3.kserve.nim | string | `"Managed"` | Management state of KServe NIM (NVIDIA Inference Microservices) support: `Managed` or `Removed`. |
 | dataScienceCluster.v3.kserve.modelsAsService | string | `"Removed"` | Deprecated in favour of aigateway; the operator blocks re-enabling it once Removed, so it stays off from the start. |
-| dataScienceCluster.v3.kserve.wva | string | `"Removed"` | Wva setting for kserve. |
+| dataScienceCluster.v3.kserve.wva | string | `"Removed"` | Management state of KServe Workload Variant Autoscaler (WVA): `Managed` or `Removed`. |
 | dataScienceCluster.v3.kueue | object | See the individual settings below. | Settings for kueue. |
 | dataScienceCluster.v3.kueue.autoCreateQueues | bool | `false` | The operator would otherwise create a default ClusterQueue, LocalQueue and ResourceFlavor behind Argo's back. The kueue-operator chart owns those instead, so they stay in git. |
 | dataScienceCluster.v3.modelregistry | object | See the individual settings below. | Settings for modelregistry. |
-| dataScienceCluster.v3.modelregistry.registriesNamespace | string | `"rhoai-model-registries"` | Registries namespace setting for modelregistry. |
+| dataScienceCluster.v3.modelregistry.registriesNamespace | string | `"rhoai-model-registries"` | Namespace holding the model registry registries (spec.components.modelregistry.registriesNamespace). Required by the CRD even when modelregistry is Removed. |
 
 ### Dashboard config
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | dashboardConfig | object | See the individual settings below. | 2.x only; 3.x has no OdhDashboardConfig. The dashboard owns the rest of the resource, so only the fields listed here are managed by the chart. |
-| dashboardConfig.disableHardwareProfiles | bool | `false` | Whether disable hardware profiles is enabled for dashboard config. |
+| dashboardConfig.disableHardwareProfiles | bool | `false` | Whether the 2.x dashboard hides hardware profiles (OdhDashboardConfig spec.dashboardConfig.disableHardwareProfiles). 3.x has no OdhDashboardConfig. |
 
 ### Hardware profiles
 

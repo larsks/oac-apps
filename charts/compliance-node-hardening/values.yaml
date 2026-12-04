@@ -51,7 +51,8 @@ sshdAllowUsers:
   # -- Prefix added to generated resource names.
   # @section -- Sshd allow users
   namePrefix: "76"
-  # -- Header setting for sshd allow users.
+  # -- First line of the generated `/etc/ssh/sshd_config.d/<fileName>` drop-in,
+  # followed by the `AllowUsers` line. Defaults to a "Managed by" comment.
   # @section -- Sshd allow users
   header: "# Managed by the compliance-node-hardening chart"
 

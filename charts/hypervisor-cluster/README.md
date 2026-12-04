@@ -16,4 +16,4 @@ Resources for clusters serving as HyperShift KubeVirt hypervisor clusters: per-h
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| hostedClusters | list | `[]` | Hosted clusters setting for hypervisor cluster. |
+| hostedClusters | list | `[]` | Hosted cluster names to create namespaces for. Each creates namespace `clusters-<name>` labeled `massopen.cloud/hosted-cluster: <name>`. |

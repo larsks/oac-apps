@@ -17,7 +17,8 @@ image:
   # -- Container image digest for image.
   # @section -- Image
   digest: ""
-# -- Image pull secrets setting for nfs tls.
+# -- Image pull secrets for the tlshd DaemonSet, as a list of
+# `{name: <secret>}` entries in the release namespace.
 # @section -- Configuration
 imagePullSecrets: []
 
@@ -30,10 +31,14 @@ imagePullSecrets: []
 # @default -- See the individual settings below.
 # @section -- Ca
 ca:
-  # -- Inline setting for ca.
+  # -- PEM-encoded CA bundle for the storage server certificate; the chart
+  # creates a ConfigMap from it. Set exactly one of `ca.inline`,
+  # `ca.existingConfigMap`, or `ca.externalSecret.remoteKey`.
   # @section -- Ca
   inline: ""
-  # -- Existing config map setting for ca.
+  # -- Name of an existing ConfigMap in the release namespace containing the CA
+  # bundle as `*.crt` keys. Set exactly one of `ca.inline`,
+  # `ca.existingConfigMap`, or `ca.externalSecret.remoteKey`.
   # @section -- Ca
   existingConfigMap: ""
   # -- Settings for external secret.
@@ -46,7 +51,9 @@ ca:
     # -- Secrets Manager key holding the external secret value.
     # @section -- Ca
     remoteKey: ""
-    # -- Property setting for external secret.
+    # -- Optional field within the secret-store entry that holds the PEM
+    # bundle; omit when the value itself is the PEM. Only used with
+    # `ca.externalSecret.remoteKey`.
     # @section -- Ca
     property: ""
 

@@ -68,16 +68,20 @@ volumegroup:
     # -- Name of pool.
     # @section -- Volumegroup
     name: pool0
-    # -- Size percent setting for pool.
+    # -- Percentage of the volume group's free space to allocate to the thin
+    # pool.
     # @section -- Volumegroup
     sizePercent: 90
-    # -- Overprovision ratio setting for pool.
+    # -- Thin-pool overprovisioning factor: provisioned volumes may total this
+    # many times the pool's physical size.
     # @section -- Volumegroup
     overprovisionRatio: 10
-    # -- Chunk size setting for pool.
+    # -- Thin-pool chunk size, e.g. `128Ki`. Used when
+    # `chunkSizeCalculationPolicy` is `Static`.
     # @section -- Volumegroup
     chunkSize: 128Ki
-    # -- Chunk size calculation policy setting for pool.
+    # -- How the thin-pool chunk size is chosen: `Static` uses `chunkSize`;
+    # `Host` derives it from the underlying host.
     # @section -- Volumegroup
     chunkSizeCalculationPolicy: Static
   # -- Settings for node selector.

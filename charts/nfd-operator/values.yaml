@@ -48,7 +48,8 @@ nodeFeatureDiscovery:
   # -- Needs to be set for taints to take effect
   # @section -- Node feature discovery
   enableTaints: true
-  # -- Sleep interval setting for node feature discovery.
+  # -- How long the NFD worker waits between node feature detection runs, e.g.
+  # `60s`.
   # @section -- Node feature discovery
   sleepInterval: 60s
   # -- Settings for pci.

@@ -12,7 +12,7 @@ Install some support resources for hosted cluster deployment.
 |-----|------|---------|-------------|
 | ingressController | object | See the individual settings below. | Settings for ingress controller. |
 | ingressController.enabled | bool | `false` | Whether ingress controller is enabled. |
-| ingressController.domain | string | `""` | Domain setting for ingress controller. |
+| ingressController.domain | string | `""` | Domain served by the dedicated `hosted-clusters` IngressController, e.g. `apps.example.com`. Required when the controller is enabled. |
 | ingressController.replicas | int | `2` | Number of ingress controller replicas. |
 | ingressController.addresses | list | `[]` | Addresses for the MetalLB pool that pins the dedicated router's LoadBalancer service (see templates/ingress-addresspool.yaml). Required when enabled. Accepts any MetalLB address form (CIDR or range), e.g. ["10.20.3.10/32"]. |
 | ingressController.wildcardPolicy | string | `""` | Set to "WildcardsAllowed" to allow wildcard routes on the hosted-clusters IngressController. Omit or leave empty to use the default ("WildcardsDisallowed"). |
@@ -28,7 +28,7 @@ Install some support resources for hosted cluster deployment.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| hypervisorClusters | list | `[]` | Hypervisor clusters setting for hcp config. |
+| hypervisorClusters | list | `[]` | Hypervisor clusters whose kubeconfigs are copied from AWS Secrets Manager into `clusters/<name>-kubeconfig` Secrets. Each entry needs `name` and `awsSecretKey`; `property` defaults to `adminKubeconfig`, and set it to empty for a bare kubeconfig. |
 
 ### Metrics set
 

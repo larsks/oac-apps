@@ -47,9 +47,11 @@ jobSetOperator:
   # -- Whether the operator manages job set operator (Managed) or leaves it alone (Unmanaged).
   # @section -- Job set operator
   managementState: Managed
-  # -- Log level setting for job set operator.
+  # -- Log level for the JobSet controller manager: `Normal`, `Debug`, `Trace`,
+  # or `TraceAll`. Written to JobSetOperator spec.logLevel.
   # @section -- Job set operator
   logLevel: Normal
-  # -- Operator log level setting for job set operator.
+  # -- Log level for the JobSet operator itself: `Normal`, `Debug`, `Trace`, or
+  # `TraceAll`. Written to JobSetOperator spec.operatorLogLevel.
   # @section -- Job set operator
   operatorLogLevel: Normal

@@ -33,9 +33,9 @@ Deploy an lvmcluster storage pool
 | volumegroup.forceWipe | bool | `false` | Whether to wipe existing signatures on the selected devices. |
 | volumegroup.pool | object | See the individual settings below. | Settings for pool. |
 | volumegroup.pool.name | string | `"pool0"` | Name of pool. |
-| volumegroup.pool.sizePercent | int | `90` | Size percent setting for pool. |
-| volumegroup.pool.overprovisionRatio | int | `10` | Overprovision ratio setting for pool. |
-| volumegroup.pool.chunkSize | string | `"128Ki"` | Chunk size setting for pool. |
-| volumegroup.pool.chunkSizeCalculationPolicy | string | `"Static"` | Chunk size calculation policy setting for pool. |
+| volumegroup.pool.sizePercent | int | `90` | Percentage of the volume group's free space to allocate to the thin pool. |
+| volumegroup.pool.overprovisionRatio | int | `10` | Thin-pool overprovisioning factor: provisioned volumes may total this many times the pool's physical size. |
+| volumegroup.pool.chunkSize | string | `"128Ki"` | Thin-pool chunk size, e.g. `128Ki`. Used when `chunkSizeCalculationPolicy` is `Static`. |
+| volumegroup.pool.chunkSizeCalculationPolicy | string | `"Static"` | How the thin-pool chunk size is chosen: `Static` uses `chunkSize`; `Host` derives it from the underlying host. |
 | volumegroup.nodeSelector | object | See the individual settings below. | Settings for node selector. |
 | volumegroup.nodeSelector.nodeSelectorTerms | list | See the individual settings below. | Settings for node selector terms. |

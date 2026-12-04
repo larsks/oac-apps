@@ -13,8 +13,8 @@ OpenShift OAuth configuration for GitHub identity provider
 | clientID | string | `""` | OAuth client ID used by github oauth. |
 | secretName | string | `"github-oauth-client-secret"` | Name of the Kubernetes Secret holding github oauth credentials. |
 | mappingMethod | string | `"claim"` | OAuth claim mapping method: claim or lookup. |
-| organizations | list | `[]` | Organizations setting for github oauth. |
-| teams | list | `[]` | List of teams used by the chart. |
+| organizations | list | `[]` | GitHub organizations whose members may log in. Mutually exclusive with `teams`; the chart fails if both are set. |
+| teams | list | `[]` | GitHub teams allowed to log in, in `<org>/<team>` form. Mutually exclusive with `organizations`. |
 
 ### External secret
 

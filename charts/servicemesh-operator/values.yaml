@@ -29,10 +29,12 @@ subscription:
   # @default -- See the individual settings below.
   # @section -- Installation
   names:
-    # -- 2 setting for names.
+    # -- OLM package name for Service Mesh 2.x, selected when `meshVersion` is 2
+    # unless `subscription.name` is set.
     # @section -- Installation
     "2": servicemeshoperator
-    # -- 3 setting for names.
+    # -- OLM package name for Service Mesh 3.x, selected when `meshVersion` is 3
+    # unless `subscription.name` is set.
     # @section -- Installation
     "3": servicemeshoperator3
   # -- OLM catalog source that provides the operator.

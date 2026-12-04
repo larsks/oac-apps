@@ -31,5 +31,5 @@ OpenShift OAuth configuration for Keycloak identity provider
 | externalSecret | object | See the individual settings below. | Settings for external secret. |
 | externalSecret.secretStore | string | `"aws-secrets-manager"` | ClusterSecretStore that holds the external secret. |
 | externalSecret.secretStoreType | string | `"ClusterSecretStore"` | Kind of secret store that holds the external secret. |
-| externalSecret.remoteProperty | string | `"client_secret"` | Remote property setting for external secret. |
+| externalSecret.remoteProperty | string | `"client_secret"` | Property within the Secrets Manager entry that holds the OAuth client secret, written to remoteRef.property. Defaults to `client_secret`. |
 | externalSecret.remoteKey | string | `""` | Secrets Manager key holding the external secret value. |

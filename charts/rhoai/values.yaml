@@ -125,7 +125,9 @@ dataScienceCluster:
         # -- Name of serving.
         # @section -- Data science cluster
         name: knative-serving
-        # -- Certificate type setting for serving.
+        # -- Certificate type for the KServe ingress gateway, written to
+        # spec.components.kserve.serving.ingressGateway.certificate.type, e.g.
+        # `SelfSigned` or `OpenshiftDefaultIngress`.
         # @section -- Data science cluster
         certificateType: SelfSigned
     # -- Settings for modelregistry.
@@ -205,7 +207,8 @@ dataScienceCluster:
     # @default -- See the individual settings below.
     # @section -- Data science cluster
     aigateway:
-      # -- Batch gateway setting for aigateway.
+      # -- Management state of the AI Gateway batch gateway component:
+      # `Managed` or `Removed`.
       # @section -- Data science cluster
       batchGateway: Removed
     # -- Settings for kserve.
@@ -216,14 +219,16 @@ dataScienceCluster:
       # no knative stack to configure: RawDeployment is the only mode.
       # @section -- Data science cluster
       rawDeploymentServiceConfig: Headless
-      # -- Nim setting for kserve.
+      # -- Management state of KServe NIM (NVIDIA Inference Microservices)
+      # support: `Managed` or `Removed`.
       # @section -- Data science cluster
       nim: Managed
       # -- Deprecated in favour of aigateway; the operator blocks re-enabling it
       # once Removed, so it stays off from the start.
       # @section -- Data science cluster
       modelsAsService: Removed
-      # -- Wva setting for kserve.
+      # -- Management state of KServe Workload Variant Autoscaler (WVA):
+      # `Managed` or `Removed`.
       # @section -- Data science cluster
       wva: Removed
     # -- Settings for kueue.
@@ -239,7 +244,9 @@ dataScienceCluster:
     # @default -- See the individual settings below.
     # @section -- Data science cluster
     modelregistry:
-      # -- Registries namespace setting for modelregistry.
+      # -- Namespace holding the model registry registries
+      # (spec.components.modelregistry.registriesNamespace). Required by the CRD
+      # even when modelregistry is Removed.
       # @section -- Data science cluster
       registriesNamespace: rhoai-model-registries
 
@@ -248,11 +255,14 @@ dataScienceCluster:
 # @default -- See the individual settings below.
 # @section -- Dashboard config
 dashboardConfig:
-  # -- Whether disable hardware profiles is enabled for dashboard config.
+  # -- Whether the 2.x dashboard hides hardware profiles
+  # (OdhDashboardConfig spec.dashboardConfig.disableHardwareProfiles). 3.x has
+  # no OdhDashboardConfig.
   # @section -- Dashboard config
   disableHardwareProfiles: false
 
-# -- Enabled hardware profiles setting for rhoai.
+# -- Names from `hardwareProfiles` to render as HardwareProfile resources.
+# Empty renders none; names not listed under `hardwareProfiles` are ignored.
 # @section -- Configuration
 enabledHardwareProfiles: []
 

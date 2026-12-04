@@ -21,7 +21,8 @@ placement:
 # @default -- See the individual settings below.
 # @section -- Argo server
 argoServer:
-  # -- Cluster setting for argo server.
+  # -- Name of the ACM managed cluster where the Argo CD server runs, written
+  # to GitOpsCluster spec.argoServer.cluster. `local-cluster` is the hub itself.
   # @section -- Argo server
   cluster: local-cluster
   # -- Namespace where the acm-gitops-integration resources are created.

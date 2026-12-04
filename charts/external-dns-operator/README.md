@@ -26,4 +26,4 @@ Install External DNS operator
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| externaldns | list | `[]` | Externaldns setting for external dns operator. |
+| externaldns | list | `[]` | ExternalDNS instances to create. Each entry needs a `name` and `credentials` (the AWS credentials Secret); set `externalSecret.remoteKey` to have the chart create that Secret from the secret store. Optional fields `assumeRoleArn`, `domains`, `zones`, `labelFilter`, `hostnameAnnotation`, `fqdnTemplate`, and `service` are passed to the ExternalDNS CR. |

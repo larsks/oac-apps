@@ -37,7 +37,8 @@ subscription:
 # @default -- See the individual settings below.
 # @section -- Multi cluster hub
 multiClusterHub:
-  # -- Availability config setting for multi cluster hub.
+  # -- MultiClusterHub availability mode: `Basic` or `High`. `High` deploys
+  # redundant hub components for high availability.
   # @section -- Multi cluster hub
   availabilityConfig: Basic
 
@@ -48,25 +49,34 @@ cim:
   # -- Whether cim is enabled.
   # @section -- Cim
   enabled: false
-  # -- Agentservice database size setting for cim.
+  # -- Storage request for the AgentServiceConfig database volume, e.g.
+  # `100Gi`. Applied only when `cim.enabled` is true.
   # @section -- Cim
   agentservice_database_size: 100Gi
-  # -- Agentservice filesystem size setting for cim.
+  # -- Storage request for the AgentServiceConfig filesystem volume, e.g.
+  # `500Gi`. Applied only when `cim.enabled` is true.
   # @section -- Cim
   agentservice_filesystem_size: 500Gi
-  # -- Agentservice image size setting for cim.
+  # -- Storage request for the AgentServiceConfig image volume, e.g. `200Gi`.
+  # Applied only when `cim.enabled` is true.
   # @section -- Cim
   agentservice_image_size: 200Gi
-  # -- Pull secret name setting for cim.
+  # -- Name of the Secret in `cim.inventory_namespace` that the InfraEnv uses
+  # as its pull secret. The chart creates a `pull-secret` ExternalSecret there
+  # by default; point this at another Secret only if you manage it yourself.
   # @section -- Cim
   pull_secret_name: pull-secret
-  # -- Location setting for cim.
+  # -- Value of the `agentclusterinstalls.extensions.hive.openshift.io/location`
+  # label on the InfraEnv and discovered agents; groups hosts by site.
   # @section -- Cim
   location: DataCenter
-  # -- Inventory namespace setting for cim.
+  # -- Namespace for the CIM hardware inventory. The chart creates it and puts
+  # the InfraEnv, pull-secret ExternalSecret, and agent provisioning Role there.
   # @section -- Cim
   inventory_namespace: hardware-inventory
-  # -- Inventory name setting for cim.
+  # -- Name of the InfraEnv and the value of its
+  # `infraenvs.agent-install.openshift.io` label, used to associate discovered
+  # hosts with this inventory.
   # @section -- Cim
   inventory_name: hardware-inventory
   # -- Settings for additional ntpsources.

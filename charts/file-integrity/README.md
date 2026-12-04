@@ -37,6 +37,6 @@ Re-initialise one node after an intended change:
 | fileIntegrity.nodeSelector | object | See the individual settings below. | All nodes, masters included: they hold etcd, the API servers and the audit logs. The operator's default selects workers only. |
 | fileIntegrity.nodeSelector."kubernetes.io/os" | string | `"linux"` | Node selector label `kubernetes.io/os`. |
 | fileIntegrity.tolerations | list | See the individual settings below. | Settings for tolerations. |
-| fileIntegrity.gracePeriod | int | `900` | Grace period setting for file integrity. |
-| fileIntegrity.maxBackups | int | `5` | Max backups setting for file integrity. |
+| fileIntegrity.gracePeriod | int | `900` | Seconds to wait after the AIDE daemon starts on a node before the first integrity scan, giving the node time to finish booting. |
+| fileIntegrity.maxBackups | int | `5` | Number of AIDE database backups the operator retains for this FileIntegrity instance. |
 | fileIntegrity.extraExcludes | list | `[]` | Paths AIDE should not watch, added to the operator's default config (files/aide.conf) as "!<path>" lines. Each is a regular expression on the host path with the /hostroot prefix the AIDE pod sees, for example /hostroot/etc/lvm/archive. Empty: the operator's own default is used. |

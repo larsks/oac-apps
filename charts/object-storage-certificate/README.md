@@ -28,7 +28,7 @@ Request a certificate for `storage.massopen.cloud`, the hostname used by the [ob
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | letsencrypt | object | See the individual settings below. | Settings for letsencrypt. |
-| letsencrypt.server | string | `"https://acme-staging-v02.api.letsencrypt.org/directory"` | Server setting for letsencrypt. |
+| letsencrypt.server | string | `"https://acme-staging-v02.api.letsencrypt.org/directory"` | ACME directory URL used by the Let's Encrypt Issuer. Defaults to the staging endpoint; use the production directory before issuing the real certificate. |
 | letsencrypt.email | string | `""` | Contact email registered for certificate expiry and revocation notices. |
 
 ### Cert manager
@@ -37,14 +37,14 @@ Request a certificate for `storage.massopen.cloud`, the hostname used by the [ob
 |-----|------|---------|-------------|
 | certManager | object | See the individual settings below. | Location of the cert-manager controller ServiceAccount. It is granted permission to request tokens for the object-storage-certificate ServiceAccount so the Route53 DNS-01 solver can authenticate to AWS. |
 | certManager.namespace | string | `"cert-manager"` | Namespace where the object-storage-certificate resources are created. |
-| certManager.serviceAccountName | string | `"cert-manager"` | Service account name setting for cert manager. |
+| certManager.serviceAccountName | string | `"cert-manager"` | cert-manager controller ServiceAccount granted permission to mint tokens for the object-storage-certificate ServiceAccount, so the Route53 DNS-01 solver can authenticate to AWS. |
 
 ### Certificate
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | certificate | object | See the individual settings below. | Settings for certificate. |
-| certificate.dnsName | string | `"storage.massopen.cloud"` | Dns name setting for certificate. |
+| certificate.dnsName | string | `"storage.massopen.cloud"` | DNS name the certificate is issued for; it must be in the Route53 hosted zone and be the name clients use. |
 | certificate.secretName | string | `"object-storage-certificate"` | Name of the Kubernetes Secret holding certificate credentials. |
 | certificate.duration | string | `"2160h"` | Requested lifetime for certificate. |
 | certificate.renewBefore | string | `"360h"` | How long before expiry certificate is renewed. |
@@ -58,4 +58,4 @@ Request a certificate for `storage.massopen.cloud`, the hostname used by the [ob
 | pushSecret.remoteKey | string | `"cluster/common/object-storage-proxy/certificate"` | Secrets Manager key holding the push secret value. |
 | pushSecret.secretStore | object | See the individual settings below. | Settings for secret store. |
 | pushSecret.secretStore.name | string | `"aws-secrets-manager"` | Name of secret store. |
-| pushSecret.secretStore.kind | string | `"ClusterSecretStore"` | Kind setting for secret store. |
+| pushSecret.secretStore.kind | string | `"ClusterSecretStore"` | Kind of the secret store that receives the certificate: `ClusterSecretStore` (default) or `SecretStore`. |

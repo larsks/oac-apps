@@ -61,6 +61,6 @@ Keep API audit logs off the masters, in a LokiStack on S3 (NIST 800-53 AU-4, AU-
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | auditWriters | object | See the individual settings below. | Hub side: the managed clusters that forward to this LokiStack. Each gets a service account here that may write only the audit tenant. An ACM policy copies its token, and the hub's ingress CA (the gateway route's issuer), into a Secret of this name in the cluster's logging namespace. |
-| auditWriters.clusters | list | `[]` | List of clusters used by the chart. |
+| auditWriters.clusters | list | `[]` | Names of ACM managed clusters, in `clusterSet`, that forward audit logs to this hub's LokiStack. Each gets a service account with write access to the audit tenant, and an ACM policy copies its token and the hub ingress CA into the cluster's logging namespace. |
 | auditWriters.clusterSet | string | `"default"` | ACM ManagedClusterSet the cluster belongs to. |
 | auditWriters.secretName | string | `"hub-loki-audit-writer"` | Name of the Kubernetes Secret holding audit writers credentials. |

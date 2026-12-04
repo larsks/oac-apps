@@ -27,11 +27,11 @@ Install NVIDIA GPU operator
 | clusterPolicy | object | See the individual settings below. | Knobs on the gpu-cluster-policy ClusterPolicy. The rest of the spec is fixed in the template; only the settings that plausibly differ per cluster are here. |
 | clusterPolicy.driver | object | See the individual settings below. | Settings for driver. |
 | clusterPolicy.driver.enabled | bool | `true` | Disable on clusters where the NVIDIA driver is pre-installed on the host. |
-| clusterPolicy.driver.autoUpgrade | bool | `true` | Whether auto upgrade is enabled for driver. |
-| clusterPolicy.driver.maxParallelUpgrades | int | `1` | Max parallel upgrades setting for driver. |
-| clusterPolicy.driver.maxUnavailable | string | `"25%"` | Max unavailable setting for driver. |
+| clusterPolicy.driver.autoUpgrade | bool | `true` | Whether the GPU operator upgrades the NVIDIA driver automatically when a new version is available. |
+| clusterPolicy.driver.maxParallelUpgrades | int | `1` | Maximum number of nodes upgraded in parallel during a driver upgrade. |
+| clusterPolicy.driver.maxUnavailable | string | `"25%"` | Maximum number or percentage of nodes that may be unavailable during a driver upgrade, written as a string, e.g. `25%`. |
 | clusterPolicy.mig | object | See the individual settings below. | "single" exposes one MIG profile per node; "mixed" exposes all of them. |
-| clusterPolicy.mig.strategy | string | `"single"` | Strategy setting for mig. |
+| clusterPolicy.mig.strategy | string | `"single"` | MIG strategy: `single` exposes one MIG profile per node; `mixed` exposes all profiles. Only relevant on MIG-capable GPUs. |
 | clusterPolicy.dcgmExporter | object | See the individual settings below. | Settings for dcgm exporter. |
 | clusterPolicy.dcgmExporter.serviceMonitor | object | See the individual settings below. | Settings for service monitor. |
 | clusterPolicy.dcgmExporter.serviceMonitor.enabled | bool | `true` | Whether service monitor is enabled. |

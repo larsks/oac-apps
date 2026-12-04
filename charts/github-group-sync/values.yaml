@@ -33,7 +33,8 @@ subscription:
   # @section -- Installation
   installPlanApproval: Automatic
 
-# -- Organization setting for github group sync.
+# -- GitHub organization whose teams and users the GroupSync CR syncs into
+# OpenShift groups.
 # @section -- Configuration
 organization: ""
 

@@ -12,14 +12,14 @@ Manage user projects
 |-----|------|---------|-------------|
 | defaultQuota | object | See the individual settings below. | Settings for default quota. |
 | defaultQuota.hard | object | See the individual settings below. | Settings for hard. |
-| defaultQuota.hard.pods | string | `"20"` | Pods setting for hard. |
+| defaultQuota.hard.pods | string | `"20"` | Maximum number of pods per project namespace (ResourceQuota hard.pods). |
 | defaultQuota.hard."requests.cpu" | string | `"10"` | CPU request for hard. |
 | defaultQuota.hard."requests.memory" | string | `"10Gi"` | Memory request for hard. |
 | defaultQuota.hard."limits.cpu" | string | `"20"` | CPU limit for hard. |
 | defaultQuota.hard."limits.memory" | string | `"40Gi"` | Memory limit for hard. |
-| defaultQuota.hard."requests.storage" | string | `"100Gi"` | Storage setting for requests. |
-| defaultQuota.hard."requests.nvidia.com/gpu" | string | `"0"` | Com/gpu setting for nvidia. |
-| defaultQuota.hard.persistentvolumeclaims | string | `"20"` | Persistentvolumeclaims setting for hard. |
+| defaultQuota.hard."requests.storage" | string | `"100Gi"` | Total storage that PVCs in a project namespace may request (requests.storage). |
+| defaultQuota.hard."requests.nvidia.com/gpu" | string | `"0"` | Maximum NVIDIA GPUs pods may request in a project namespace (requests.nvidia.com/gpu). Default 0 blocks GPUs unless the project overrides the quota. |
+| defaultQuota.hard.persistentvolumeclaims | string | `"20"` | Maximum number of PersistentVolumeClaims per project namespace. |
 
 ### Default limit range
 

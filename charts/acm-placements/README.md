@@ -16,4 +16,4 @@ ACM Placement definitions for managed cluster targeting
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| placements | list | `[]` | Placements setting for acm placements. |
+| placements | list | `[]` | Placements to create. Each entry needs a `name` and may set `matchLabels`; the chart always excludes `local-cluster` and tolerates unreachable or unavailable clusters. |

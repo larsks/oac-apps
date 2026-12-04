@@ -33,20 +33,20 @@ Install Portworx CSI driver on OpenShift
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | portworx | object | See the individual settings below. | Settings for portworx. |
-| portworx.is_default_storage_class | bool | `true` | Whether is default storage class is enabled for portworx. |
-| portworx.nfs_server | string | `"nfs-server"` | Nfs server setting for portworx. |
-| portworx.nfs_policy | string | `"export-policy"` | Nfs policy setting for portworx. |
+| portworx.is_default_storage_class | bool | `true` | Whether the generated StorageClass is marked as the cluster default (storageclass.kubernetes.io/is-default-class). |
+| portworx.nfs_server | string | `"nfs-server"` | FlashBlade NFS server address or hostname, written to the StorageClass `pure_nfs_server` parameter. |
+| portworx.nfs_policy | string | `"export-policy"` | FlashBlade export policy for cleartext NFS mounts (`pure_nfs_policy`). When `portworx.tls` is true, `nfs_tls_policy` is used instead. |
 | portworx.tls | bool | `false` | NFS over TLS (RFC 9289): adds xprtsec=tls to the mount options and uses nfs_tls_policy, the realm's TLS export policy, in place of nfs_policy. For compliant clusters. Run tlshd on every node that mounts storage, or every mount fails. Do not mix TLS and cleartext volumes on one cluster: a node with a cleartext mount to the FlashBlade reuses that session for later TLS mounts, and they fail. |
-| portworx.nfs_tls_policy | string | `"export-policy-tls"` | Nfs tls policy setting for portworx. |
+| portworx.nfs_tls_policy | string | `"export-policy-tls"` | FlashBlade export policy used when `portworx.tls` is true; replaces `nfs_policy`. |
 | portworx.snapshot_directory | string | `"true"` | as today. quoted, a bare bool renders empty |
 | portworx.dashboard | object | See the individual settings below. | What the RHOAI dashboard shows for this storage class. |
-| portworx.dashboard.display_name | string | `"pure-fb-nfsv4"` | Display name setting for dashboard. |
-| portworx.dashboard.last_modified | string | `"2026-09-17T00:00:00Z"` | Last modified setting for dashboard. |
+| portworx.dashboard.display_name | string | `"pure-fb-nfsv4"` | StorageClass display name shown in the RHOAI dashboard (opendatahub.io/sc-config annotation). |
+| portworx.dashboard.last_modified | string | `"2026-09-17T00:00:00Z"` | Dashboard `lastModified` timestamp for the StorageClass, used by RHOAI to notice configuration changes. |
 | portworx.dashboard.access_modes | object | See the individual settings below. | Settings for access modes. |
-| portworx.dashboard.access_modes.ReadWriteOnce | bool | `true` | Whether read write once is enabled for access modes. |
-| portworx.dashboard.access_modes.ReadWriteMany | bool | `true` | Whether read write many is enabled for access modes. |
-| portworx.dashboard.access_modes.ReadOnlyMany | bool | `false` | Whether read only many is enabled for access modes. |
-| portworx.dashboard.access_modes.ReadWriteOncePod | bool | `false` | Whether read write once pod is enabled for access modes. |
+| portworx.dashboard.access_modes.ReadWriteOnce | bool | `true` | Whether the RHOAI dashboard offers ReadWriteOnce for this StorageClass. |
+| portworx.dashboard.access_modes.ReadWriteMany | bool | `true` | Whether the RHOAI dashboard offers ReadWriteMany for this StorageClass. |
+| portworx.dashboard.access_modes.ReadOnlyMany | bool | `false` | Whether the RHOAI dashboard offers ReadOnlyMany for this StorageClass. |
+| portworx.dashboard.access_modes.ReadWriteOncePod | bool | `false` | Whether the RHOAI dashboard offers ReadWriteOncePod for this StorageClass. |
 | portworx.tolerations | list | See the individual settings below. | Settings for tolerations. |
 
 ### Network
@@ -58,10 +58,10 @@ Install Portworx CSI driver on OpenShift
 | network.range | object | See the individual settings below. | Settings for range. |
 | network.range.start | string | `""` | First address in the range allocation range. |
 | network.range.end | string | `""` | Last address in the range allocation range. |
-| network.routes | list | `[]` | Routes setting for network. |
+| network.routes | list | `[]` | Routes pushed to pods on the storage network by Whereabouts, as a list of route objects; passed verbatim into the NetworkAttachmentDefinition IPAM config. Empty advertises none. |
 
 ### Configuration
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| nodes | list | `[]` | Nodes setting for portworx. |
+| nodes | list | `[]` | Nodes that get a `br-storage` bridge for the storage network. Each entry needs `name` (node hostname) and `interface` (the physical NIC to enslave); a NodeNetworkConfigurationPolicy is created per node. |

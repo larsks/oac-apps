@@ -78,7 +78,9 @@ platform:
 # -- Whether to install the cluster in FIPS mode.
 # @section -- Configuration
 fips: false
-# -- Olm catalog placement setting for hosted cluster.
+# -- Where OLM catalog pods for the hosted cluster run: `management` on the
+# hub cluster (default) or `hosted` inside the guest cluster. Rendered only
+# when platform.type is `Agent`.
 # @section -- Configuration
 olmCatalogPlacement: management
 
@@ -104,7 +106,8 @@ monitoring: {}
 # @default -- See the individual settings below.
 # @section -- Etcd
 etcd:
-  # -- Storage size setting for etcd.
+  # -- Size of the persistent volume backing the managed etcd in the hosted
+  # control plane, e.g. `8Gi`.
   # @section -- Etcd
   storageSize: 8Gi
   # -- StorageClass used for etcd persistent storage.
@@ -120,7 +123,8 @@ networking:
   # @section -- Networking
   clusterNetwork:
     - cidr: 10.132.0.0/14
-  # -- Network type setting for networking.
+  # -- Cluster network plugin for the hosted cluster, written to
+  # spec.networking.networkType. Defaults to `OVNKubernetes`.
   # @section -- Networking
   networkType: OVNKubernetes
   # -- Settings for service network.
@@ -310,7 +314,9 @@ certificate:
   # -- Certificate issuer used for certificate.
   # @section -- Certificate
   issuer: letsencrypt-prod-dns01
-  # -- Issuer kind setting for certificate.
+  # -- cert-manager issuer kind for the API server serving certificate:
+  # `ClusterIssuer` (default) or a namespaced `Issuer`. Must match the kind of
+  # `certificate.issuer`.
   # @section -- Certificate
   issuerKind: ClusterIssuer
   # -- Requested lifetime for certificate.
@@ -320,15 +326,24 @@ certificate:
   # @section -- Certificate
   renewBefore: 360h
 
-# -- Kube apiserver dnsname setting for hosted cluster.
+# -- External DNS name for the hosted cluster's API server. Used for the
+# serving certificate, named certificate, and generated DNS record. When empty,
+# defaults to `api-external-<clusterName>.<hcpExternalDomain>`.
 # @section -- Configuration
 kubeAPIServerDNSName: ""
 
-# -- List of services used by the chart.
+# -- Overrides for the services HyperShift publishes for the cluster, keyed by
+# `APIServer`, `Ignition`, `Konnectivity`, `OAuthServer`, or `OIDC`. Each entry
+# can set `hostname` and `servicePublishingStrategy`; `APIServer` also accepts
+# `ipAddress` (a pinned MetalLB address) and `externalIpAddress` for generated
+# DNS records. Unset services use the defaults in
+# charts/hosted-cluster/templates/_helpers.tpl.
 # @section -- Configuration
 services: {}
 
-# -- Issuer url setting for hosted cluster.
+# -- OIDC issuer URL written to spec.issuerURL; it must host the cluster's OIDC
+# discovery document and JWKS. Defaults to the shared S3 bucket at
+# `https://oac-clusters-oidc.s3.us-east-1.amazonaws.com/<clusterName>`.
 # @section -- Configuration
 issuerURL: ""
 
@@ -343,10 +358,13 @@ ingress:
   # hypervisor's ingress VIP, or the apps wildcard gets no DNS record.
   # @section -- Ingress
   type: LoadBalancerService
-  # -- Scope setting for ingress.
+  # -- Load balancer scope for the guest ingress on the Agent platform:
+  # `External` (default) or `Internal`. Ignored for KubeVirt.
   # @section -- Ingress
   scope: External
-  # -- Dns management policy setting for ingress.
+  # -- Whether the ingress operator manages DNS for its load balancer:
+  # `Unmanaged` (default) or `Managed`. The chart publishes the wildcard record
+  # itself when dns.autoGenerate is true. Agent platform only.
   # @section -- Ingress
   dnsManagementPolicy: Unmanaged
   # -- Externally reachable IP for the guest cluster's ingress wildcard record
@@ -373,10 +391,15 @@ dns:
   # -- Whether dns is enabled.
   # @section -- Dns
   enabled: false
-  # -- Whether auto generate is enabled for dns.
+  # -- Generate external-dns records for the API server (internal and external
+  # names) and the ingress wildcard from the addresses configured in
+  # `services.APIServer` and `ingress`. Requires `dns.enabled`.
   # @section -- Dns
   autoGenerate: false
-  # -- Records setting for dns.
+  # -- Additional DNS records published through external-dns. Each entry needs
+  # `name` and `hostname` plus exactly one of `target` or `targets`; the chart
+  # renders an ExternalName Service annotated for external-dns. Requires
+  # `dns.enabled`.
   # @section -- Dns
   records: []
 
@@ -387,6 +410,8 @@ secretStore:
   # -- Name of secret store.
   # @section -- Secret store
   name: aws-secrets-manager
-  # -- Kind setting for secret store.
+  # -- Kind of the default secret store used by ExternalSecrets created by the
+  # chart: `ClusterSecretStore` (default) or `SecretStore`. An entry's
+  # `spec.secretStoreRef` overrides it.
   # @section -- Secret store
   kind: ClusterSecretStore

@@ -8,10 +8,14 @@ imageConfig:
   # -- Whether image config is enabled.
   # @section -- Image config
   enabled: false
-  # -- Allowed registries setting for image config.
+  # -- Registries permitted by the cluster Image config's
+  # registrySources.allowedRegistries. When non-empty, every other registry is
+  # blocked, so include all registries the cluster pulls from.
   # @section -- Image config
   allowedRegistries: []
-  # -- Allowed registries for import setting for image config.
+  # -- Registries permitted for ImageStream imports
+  # (spec.registrySources.allowedRegistriesForImport). Leave empty to allow the
+  # OpenShift default set.
   # @section -- Image config
   allowedRegistriesForImport: []
   # -- With samplesRegistry empty, the samples operator creates imagestreams
@@ -41,7 +45,9 @@ apiServerAudit:
   # -- Whether api server audit is enabled.
   # @section -- Api server audit
   enabled: false
-  # -- Profile setting for api server audit.
+  # -- Audit profile written to the cluster APIServer spec.audit.profile:
+  # `Default`, `WriteRequestBodies`, or `AllRequestBodies`. `WriteRequestBodies`
+  # logs write request and response bodies except for sensitive resources.
   # @section -- Api server audit
   profile: WriteRequestBodies
 
@@ -79,16 +85,17 @@ systemUseNotice:
   # -- Whether system use notice is enabled.
   # @section -- System use notice
   enabled: false
-  # -- Banner name setting for system use notice.
+  # -- Name of the ConsoleNotification holding the login banner. The compliance
+  # check looks for this exact name, so change it only if the check is updated.
   # @section -- System use notice
   bannerName: classification-banner
   # -- One line, shown at the top of the console.
   # @section -- System use notice
   banner: ""
-  # -- Color setting for system use notice.
+  # -- Banner text color, as a CSS color, e.g. `#ffffff`.
   # @section -- System use notice
   color: "#ffffff"
-  # -- Background color setting for system use notice.
+  # -- Banner background color, as a CSS color, e.g. `#8a1c1c`.
   # @section -- System use notice
   backgroundColor: "#8a1c1c"
   # -- Full text, shown by `oc login`.
@@ -143,13 +150,17 @@ routeAnnotations:
   # @default -- See the individual settings below.
   # @section -- Route annotations
   rateLimit:
-    # -- List of clusters used by the chart.
+    # -- Names of ACM managed clusters that receive the route rate-limit
+    # policy. Empty disables that policy even when routeAnnotations.enabled is
+    # true.
     # @section -- Route annotations
     clusters: []
-    # -- Concurrent tcp setting for rate limit.
+    # -- Maximum concurrent TCP connections per source IP on annotated routes
+    # (haproxy.router.openshift.io/rate-limit-connections.concurrent-tcp).
     # @section -- Route annotations
     concurrentTcp: 100
-    # -- Rate tcp setting for rate limit.
+    # -- Maximum new TCP connections per second per source IP on annotated
+    # routes (haproxy.router.openshift.io/rate-limit-connections.rate-tcp).
     # @section -- Route annotations
     rateTcp: 100
   # -- Named groups, each a policy route-allowlist-<group>. ACM limits the

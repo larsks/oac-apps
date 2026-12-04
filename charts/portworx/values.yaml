@@ -46,13 +46,16 @@ externalSecret:
 # @default -- See the individual settings below.
 # @section -- Portworx
 portworx:
-  # -- Whether is default storage class is enabled for portworx.
+  # -- Whether the generated StorageClass is marked as the cluster default
+  # (storageclass.kubernetes.io/is-default-class).
   # @section -- Portworx
   is_default_storage_class: true
-  # -- Nfs server setting for portworx.
+  # -- FlashBlade NFS server address or hostname, written to the StorageClass
+  # `pure_nfs_server` parameter.
   # @section -- Portworx
   nfs_server: nfs-server
-  # -- Nfs policy setting for portworx.
+  # -- FlashBlade export policy for cleartext NFS mounts (`pure_nfs_policy`).
+  # When `portworx.tls` is true, `nfs_tls_policy` is used instead.
   # @section -- Portworx
   nfs_policy: export-policy
   # -- NFS over TLS (RFC 9289): adds xprtsec=tls to the mount options and uses
@@ -63,7 +66,8 @@ portworx:
   # later TLS mounts, and they fail.
   # @section -- Portworx
   tls: false
-  # -- Nfs tls policy setting for portworx.
+  # -- FlashBlade export policy used when `portworx.tls` is true; replaces
+  # `nfs_policy`.
   # @section -- Portworx
   nfs_tls_policy: export-policy-tls
   # -- as today. quoted, a bare bool renders empty
@@ -74,26 +78,32 @@ portworx:
   # @default -- See the individual settings below.
   # @section -- Portworx
   dashboard:
-    # -- Display name setting for dashboard.
+    # -- StorageClass display name shown in the RHOAI dashboard
+    # (opendatahub.io/sc-config annotation).
     # @section -- Portworx
     display_name: pure-fb-nfsv4
-    # -- Last modified setting for dashboard.
+    # -- Dashboard `lastModified` timestamp for the StorageClass, used by RHOAI
+    # to notice configuration changes.
     # @section -- Portworx
     last_modified: "2026-09-17T00:00:00Z"
     # -- Settings for access modes.
     # @default -- See the individual settings below.
     # @section -- Portworx
     access_modes:
-      # -- Whether read write once is enabled for access modes.
+      # -- Whether the RHOAI dashboard offers ReadWriteOnce for this
+      # StorageClass.
       # @section -- Portworx
       ReadWriteOnce: true
-      # -- Whether read write many is enabled for access modes.
+      # -- Whether the RHOAI dashboard offers ReadWriteMany for this
+      # StorageClass.
       # @section -- Portworx
       ReadWriteMany: true
-      # -- Whether read only many is enabled for access modes.
+      # -- Whether the RHOAI dashboard offers ReadOnlyMany for this
+      # StorageClass.
       # @section -- Portworx
       ReadOnlyMany: false
-      # -- Whether read write once pod is enabled for access modes.
+      # -- Whether the RHOAI dashboard offers ReadWriteOncePod for this
+      # StorageClass.
       # @section -- Portworx
       ReadWriteOncePod: false
 
@@ -121,10 +131,14 @@ network:
     # -- Last address in the range allocation range.
     # @section -- Network
     end: ""
-  # -- Routes setting for network.
+  # -- Routes pushed to pods on the storage network by Whereabouts, as a list
+  # of route objects; passed verbatim into the NetworkAttachmentDefinition IPAM
+  # config. Empty advertises none.
   # @section -- Network
   routes: []
 
-# -- Nodes setting for portworx.
+# -- Nodes that get a `br-storage` bridge for the storage network. Each entry
+# needs `name` (node hostname) and `interface` (the physical NIC to enslave); a
+# NodeNetworkConfigurationPolicy is created per node.
 # @section -- Configuration
 nodes: []

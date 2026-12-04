@@ -25,8 +25,8 @@ HostedCluster.spec.configuration.image on the hub (hosted-cluster chart).
 |-----|------|---------|-------------|
 | imageConfig | object | See the individual settings below. | Settings for image config. |
 | imageConfig.enabled | bool | `false` | Whether image config is enabled. |
-| imageConfig.allowedRegistries | list | `[]` | Allowed registries setting for image config. |
-| imageConfig.allowedRegistriesForImport | list | `[]` | Allowed registries for import setting for image config. |
+| imageConfig.allowedRegistries | list | `[]` | Registries permitted by the cluster Image config's registrySources.allowedRegistries. When non-empty, every other registry is blocked, so include all registries the cluster pulls from. |
+| imageConfig.allowedRegistriesForImport | list | `[]` | Registries permitted for ImageStream imports (spec.registrySources.allowedRegistriesForImport). Leave empty to allow the OpenShift default set. |
 | imageConfig.samplesRegistry | string | `""` | With samplesRegistry empty, the samples operator creates imagestreams only if allowedRegistries holds both registry.redhat.io and a bare quay.io; otherwise openshift-samples goes Degraded (GlobalImageStreamConfigRegistryMismatch). Naming a listed registry here passes that check without allowing all of quay.io. The operator then rewrites every sample pull spec from docker.io, registry.redhat.io, registry.access.redhat.com and quay.io to it. |
 
 ### Api server audit
@@ -35,7 +35,7 @@ HostedCluster.spec.configuration.image on the hub (hosted-cluster chart).
 |-----|------|---------|-------------|
 | apiServerAudit | object | See the individual settings below. | API server audit profile (800-53 AU-2, AU-3, AU-12): closes audit-profile-set. WriteRequestBodies logs the request and response of every write, except for Secrets, service account tokens, token reviews, OAuth clients, routes and MachineConfigs, which stay at Metadata (OpenShift's policy, checked on nist-dev-infra 2026-10-26). Secret values stay out of the log; the bodies of other writes, ConfigMaps included, do not. Changing it rolls the kube-apiservers, one control-plane node at a time.  Hosted clusters: leave this off. Their audit profile is HostedCluster.spec.configuration.apiServer.audit on the hub. |
 | apiServerAudit.enabled | bool | `false` | Whether api server audit is enabled. |
-| apiServerAudit.profile | string | `"WriteRequestBodies"` | Profile setting for api server audit. |
+| apiServerAudit.profile | string | `"WriteRequestBodies"` | Audit profile written to the cluster APIServer spec.audit.profile: `Default`, `WriteRequestBodies`, or `AllRequestBodies`. `WriteRequestBodies` logs write request and response bodies except for sensitive resources. |
 
 ### System use notice
 
@@ -43,10 +43,10 @@ HostedCluster.spec.configuration.image on the hub (hosted-cluster chart).
 |-----|------|---------|-------------|
 | systemUseNotice | object | See the individual settings below. | System use notification (800-53 AC-8): closes banner-or-login-template-set and openshift-motd-exists. The wording must come from the organisation's legal or compliance office and match every other login point; there is no default. The check looks for a ConsoleNotification with exactly this name, so do not rename it. |
 | systemUseNotice.enabled | bool | `false` | Whether system use notice is enabled. |
-| systemUseNotice.bannerName | string | `"classification-banner"` | Banner name setting for system use notice. |
+| systemUseNotice.bannerName | string | `"classification-banner"` | Name of the ConsoleNotification holding the login banner. The compliance check looks for this exact name, so change it only if the check is updated. |
 | systemUseNotice.banner | string | `""` | One line, shown at the top of the console. |
-| systemUseNotice.color | string | `"#ffffff"` | Color setting for system use notice. |
-| systemUseNotice.backgroundColor | string | `"#8a1c1c"` | Background color setting for system use notice. |
+| systemUseNotice.color | string | `"#ffffff"` | Banner text color, as a CSS color, e.g. `#ffffff`. |
+| systemUseNotice.backgroundColor | string | `"#8a1c1c"` | Banner background color, as a CSS color, e.g. `#8a1c1c`. |
 | systemUseNotice.motd | string | `""` | Full text, shown by `oc login`. |
 
 ### Route annotations
@@ -58,7 +58,7 @@ HostedCluster.spec.configuration.image on the hub (hosted-cluster chart).
 | routeAnnotations.policyNamespace | string | `"open-cluster-management-global-set"` | A namespace with a ManagedClusterSetBinding for clusterSet. ACM makes open-cluster-management-global-set with one for global. |
 | routeAnnotations.clusterSet | string | `"global"` | ACM ManagedClusterSet the cluster belongs to. |
 | routeAnnotations.rateLimit | object | See the individual settings below. | Settings for rate limit. |
-| routeAnnotations.rateLimit.clusters | list | `[]` | List of clusters used by the chart. |
-| routeAnnotations.rateLimit.concurrentTcp | int | `100` | Concurrent tcp setting for rate limit. |
-| routeAnnotations.rateLimit.rateTcp | int | `100` | Rate tcp setting for rate limit. |
+| routeAnnotations.rateLimit.clusters | list | `[]` | Names of ACM managed clusters that receive the route rate-limit policy. Empty disables that policy even when routeAnnotations.enabled is true. |
+| routeAnnotations.rateLimit.concurrentTcp | int | `100` | Maximum concurrent TCP connections per source IP on annotated routes (haproxy.router.openshift.io/rate-limit-connections.concurrent-tcp). |
+| routeAnnotations.rateLimit.rateTcp | int | `100` | Maximum new TCP connections per second per source IP on annotated routes (haproxy.router.openshift.io/rate-limit-connections.rate-tcp). |
 | routeAnnotations.ipAllowlists | object | `{}` | Named groups, each a policy route-allowlist-<group>. ACM limits the policy namespace plus name to 62 characters, so keep the group short.   ipAllowlists:     vpn:       clusters: [compliant-dev-workload0]       cidrs: 10.20.0.0/16        # space-separated |

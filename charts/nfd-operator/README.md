@@ -28,7 +28,7 @@ Install Node Feature Discovery operator
 |-----|------|---------|-------------|
 | nodeFeatureDiscovery | object | See the individual settings below. | The NodeFeatureDiscovery instance the operator reconciles into a master/worker deployment. |
 | nodeFeatureDiscovery.enableTaints | bool | `true` | Needs to be set for taints to take effect |
-| nodeFeatureDiscovery.sleepInterval | string | `"60s"` | Sleep interval setting for node feature discovery. |
+| nodeFeatureDiscovery.sleepInterval | string | `"60s"` | How long the NFD worker waits between node feature detection runs, e.g. `60s`. |
 | nodeFeatureDiscovery.pci | object | See the individual settings below. | Settings for pci. |
 | nodeFeatureDiscovery.pci.deviceClassWhitelist | list | See the individual settings below. | 0200 = ethernet, 03 = display (GPUs), 12 = processing accelerator. |
 | nodeFeatureDiscovery.pci.deviceLabelFields | list | See the individual settings below. | Settings for device label fields. |

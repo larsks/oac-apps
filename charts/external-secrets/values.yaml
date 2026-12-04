@@ -50,7 +50,9 @@ clustersecretstores:
     # -- IAM role ARN assumed by aws.
     # @section -- Clustersecretstores
     roleArn: ""
-    # -- Conditions setting for aws.
+    # -- Optional ClusterSecretStore conditions that restrict which namespaces
+    # may use this store. Entries are passed through verbatim to the External
+    # Secrets Operator; empty allows all namespaces.
     # @section -- Clustersecretstores
     conditions: []
 

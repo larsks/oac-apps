@@ -50,7 +50,7 @@ nodePool: for hosted clusters. They have no MachineConfig API; node
 | sshdAllowUsers.users | list | See the individual settings below. | Settings for users. |
 | sshdAllowUsers.fileName | string | `"10-allowusers.conf"` | Name of the generated configuration file. |
 | sshdAllowUsers.namePrefix | string | `"76"` | Prefix added to generated resource names. |
-| sshdAllowUsers.header | string | `"# Managed by the compliance-node-hardening chart"` | Header setting for sshd allow users. |
+| sshdAllowUsers.header | string | `"# Managed by the compliance-node-hardening chart"` | First line of the generated `/etc/ssh/sshd_config.d/<fileName>` drop-in, followed by the `AllowUsers` line. Defaults to a "Managed by" comment. |
 
 ### Node disruption policy
 

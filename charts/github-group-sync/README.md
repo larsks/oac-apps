@@ -24,7 +24,7 @@ GitHub Group Sync Operator
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| organization | string | `""` | Organization setting for github group sync. |
+| organization | string | `""` | GitHub organization whose teams and users the GroupSync CR syncs into OpenShift groups. |
 | schedule | string | `"*/15 * * * *"` | Cron schedule for github group sync. |
 
 ### Credentials secret
