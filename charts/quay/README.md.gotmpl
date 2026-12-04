@@ -1,0 +1,13 @@
+<!-- Chart values documentation: docs/contributing/chart-values-documentation.md -->
+
+{{ template "chart.header" . }}
+
+{{ template "chart.description" . }}
+
+Red Hat Quay runs on compliant hubs as a registry the clusters can pull from
+without reaching the Internet (MOC-issues #812). It is off by default: the
+ApplicationSet is gated on a compliant hub, and `enabled` gates it again. Quay
+is a large install -- an operator, a registry, two PostgreSQL instances and
+Clair -- and should not arrive on a hub by accident.
+
+{{ template "chart.valuesSection" . }}
