@@ -1,50 +1,130 @@
+# Chart values documentation: see docs/contributing/chart-values-documentation.md.
+# Document every leaf with `# -- text`; group rows with `# @section -- Group`.
+
+# -- Namespace where the portworx resources are created.
+# @section -- Installation
 namespace: portworx
+# -- Settings for operatorgroup.
+# @default -- See the individual settings below.
+# @section -- Installation
 operatorgroup:
+  # -- Whether the OperatorGroup targets its own namespace or all namespaces.
+  # @section -- Installation
   targetNamespaces: true
+# -- Settings for subscription.
+# @default -- See the individual settings below.
+# @section -- Installation
 subscription:
+  # -- OLM update channel for the operator subscription.
+  # @section -- Installation
   channel: stable
+  # -- Name of the operator Subscription.
+  # @section -- Installation
   name: portworx-certified
+  # -- OLM catalog source that provides the operator.
+  # @section -- Installation
   source: certified-operators
+  # -- Namespace containing the OLM catalog source.
+  # @section -- Installation
   sourceNamespace: openshift-marketplace
+  # -- Whether OLM installs operator upgrades automatically or waits for approval.
+  # @section -- Installation
   installPlanApproval: Automatic
 
+# -- Settings for external secret.
+# @default -- See the individual settings below.
+# @section -- External secret
 externalSecret:
+  # -- ClusterSecretStore that holds the external secret.
+  # @section -- External secret
   secretStore: aws-secrets-manager
+  # -- Secrets Manager key holding the external secret value.
+  # @section -- External secret
   remoteKey: ""
 
+# -- Settings for portworx.
+# @default -- See the individual settings below.
+# @section -- Portworx
 portworx:
+  # -- Whether is default storage class is enabled for portworx.
+  # @section -- Portworx
   is_default_storage_class: true
+  # -- Nfs server setting for portworx.
+  # @section -- Portworx
   nfs_server: nfs-server
+  # -- Nfs policy setting for portworx.
+  # @section -- Portworx
   nfs_policy: export-policy
-  # NFS over TLS (RFC 9289): adds xprtsec=tls to the mount options and uses
+  # -- NFS over TLS (RFC 9289): adds xprtsec=tls to the mount options and uses
   # nfs_tls_policy, the realm's TLS export policy, in place of nfs_policy.
   # For compliant clusters. Run tlshd on every node that mounts storage, or
   # every mount fails. Do not mix TLS and cleartext volumes on one cluster:
   # a node with a cleartext mount to the FlashBlade reuses that session for
   # later TLS mounts, and they fail.
+  # @section -- Portworx
   tls: false
+  # -- Nfs tls policy setting for portworx.
+  # @section -- Portworx
   nfs_tls_policy: export-policy-tls
-  snapshot_directory: "true"  # as today. quoted, a bare bool renders empty
+  # -- as today. quoted, a bare bool renders empty
+  # @section -- Portworx
+  snapshot_directory: "true"
 
-  # What the RHOAI dashboard shows for this storage class.
+  # -- What the RHOAI dashboard shows for this storage class.
+  # @default -- See the individual settings below.
+  # @section -- Portworx
   dashboard:
+    # -- Display name setting for dashboard.
+    # @section -- Portworx
     display_name: pure-fb-nfsv4
+    # -- Last modified setting for dashboard.
+    # @section -- Portworx
     last_modified: "2026-09-17T00:00:00Z"
+    # -- Settings for access modes.
+    # @default -- See the individual settings below.
+    # @section -- Portworx
     access_modes:
+      # -- Whether read write once is enabled for access modes.
+      # @section -- Portworx
       ReadWriteOnce: true
+      # -- Whether read write many is enabled for access modes.
+      # @section -- Portworx
       ReadWriteMany: true
+      # -- Whether read only many is enabled for access modes.
+      # @section -- Portworx
       ReadOnlyMany: false
+      # -- Whether read write once pod is enabled for access modes.
+      # @section -- Portworx
       ReadWriteOncePod: false
 
+  # -- Settings for tolerations.
+  # @default -- See the individual settings below.
+  # @section -- Portworx
   tolerations:
     - operator: "Exists"
       effect: "NoSchedule"
 
+# -- Settings for network.
+# @default -- See the individual settings below.
+# @section -- Network
 network:
+  # -- CIDR assigned to network.
+  # @section -- Network
   cidr: ""
+  # -- Settings for range.
+  # @default -- See the individual settings below.
+  # @section -- Network
   range:
+    # -- First address in the range allocation range.
+    # @section -- Network
     start: ""
+    # -- Last address in the range allocation range.
+    # @section -- Network
     end: ""
+  # -- Routes setting for network.
+  # @section -- Network
   routes: []
 
+# -- Nodes setting for portworx.
+# @section -- Configuration
 nodes: []

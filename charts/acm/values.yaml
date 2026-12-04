@@ -1,35 +1,87 @@
+# Chart values documentation: see docs/contributing/chart-values-documentation.md.
+# Document every leaf with `# -- text`; group rows with `# @section -- Group`.
+
+# -- Namespace where the acm resources are created.
+# @section -- Installation
 namespace: open-cluster-management
 
+# -- Settings for operatorgroup.
+# @default -- See the individual settings below.
+# @section -- Installation
 operatorgroup:
+  # -- Whether the OperatorGroup targets its own namespace or all namespaces.
+  # @section -- Installation
   targetNamespaces: true
 
+# -- Settings for subscription.
+# @default -- See the individual settings below.
+# @section -- Installation
 subscription:
+  # -- OLM update channel for the operator subscription.
+  # @section -- Installation
   channel: release-2.17
+  # -- Name of the operator Subscription.
+  # @section -- Installation
   name: advanced-cluster-management
+  # -- OLM catalog source that provides the operator.
+  # @section -- Installation
   source: redhat-operators
+  # -- Namespace containing the OLM catalog source.
+  # @section -- Installation
   sourceNamespace: openshift-marketplace
+  # -- Whether OLM installs operator upgrades automatically or waits for approval.
+  # @section -- Installation
   installPlanApproval: Automatic
 
+# -- Settings for multi cluster hub.
+# @default -- See the individual settings below.
+# @section -- Multi cluster hub
 multiClusterHub:
+  # -- Availability config setting for multi cluster hub.
+  # @section -- Multi cluster hub
   availabilityConfig: Basic
 
+# -- Settings for cim.
+# @default -- See the individual settings below.
+# @section -- Cim
 cim:
+  # -- Whether cim is enabled.
+  # @section -- Cim
   enabled: false
+  # -- Agentservice database size setting for cim.
+  # @section -- Cim
   agentservice_database_size: 100Gi
+  # -- Agentservice filesystem size setting for cim.
+  # @section -- Cim
   agentservice_filesystem_size: 500Gi
+  # -- Agentservice image size setting for cim.
+  # @section -- Cim
   agentservice_image_size: 200Gi
+  # -- Pull secret name setting for cim.
+  # @section -- Cim
   pull_secret_name: pull-secret
+  # -- Location setting for cim.
+  # @section -- Cim
   location: DataCenter
+  # -- Inventory namespace setting for cim.
+  # @section -- Cim
   inventory_namespace: hardware-inventory
+  # -- Inventory name setting for cim.
+  # @section -- Cim
   inventory_name: hardware-inventory
+  # -- Settings for additional ntpsources.
+  # @default -- See the individual settings below.
+  # @section -- Cim
   additionalNTPSources:
     - us.pool.ntp.org
-  # Extra kernel arguments for the discovery image, e.g.
+  # -- Extra kernel arguments for the discovery image, e.g.
   # [{operation: append, value: fips=1}].
+  # @section -- Cim
   kernelArguments: []
 
-# NetworkPolicies and quotas for ACM's namespaces on the hub, including the
+# -- NetworkPolicies and quotas for ACM's namespaces on the hub, including the
 # ones ACM creates itself (open-cluster-management-agent-addon and others),
 # keyed by namespace. Settings are described in
 # charts/namespace-guardrails/templates/_guardrails.tpl.
+# @section -- Configuration
 guardrails: {}
