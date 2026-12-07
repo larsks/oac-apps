@@ -64,7 +64,7 @@ kuadrant:
 # @section -- Configuration
 gateways: []
 
-# Authentication and authorization at the gateway. Authorino checks the
+# -- Authentication and authorization at the gateway. Authorino checks the
 # request before it reaches an application, so an application behind the
 # gateway does not implement its own login.
 #
@@ -89,9 +89,10 @@ gateways: []
 #             - selector: auth.identity.groups
 #               operator: incl
 #               value: open-accelerator-admins
+# @section -- Configuration
 authPolicies: []
 
-# Rate limits. A limit without counters is a total for the whole target; add
+# -- Rate limits. A limit without counters is a total for the whole target; add
 # a counter expression for a per-client limit. See the notes in
 # templates/ratelimitpolicies.yaml -- in particular that Limitador counts in
 # memory, so more than one replica multiplies every limit.
@@ -109,4 +110,5 @@ authPolicies: []
 #             window: 1m
 #         counters:
 #           - expression: request.headers["x-forwarded-for"]
+# @section -- Configuration
 rateLimitPolicies: []

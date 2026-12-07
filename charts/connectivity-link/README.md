@@ -45,10 +45,5 @@ and Limitador packages are not, so the source must stay redhat-operators.
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | gateways | list | `[]` | Gateways to put behind the cluster's existing router: each gets a ClusterIP Service (no new IP, NodePort or DNS) and a reencrypt Route for its hostname. A reencrypt Route, unlike passthrough, lets the router add the client's address in X-Forwarded-For, so per-client rate limits work.    - name: api-gw                 # Gateway name     namespace: my-project        # HTTPRoutes there can attach     createNamespace: true        # omit if something else owns the namespace     hostname: api.apps.<cluster>.<baseDomain>   # under the router's wildcard |
-
-### Other Values
-
-| Key | Type | Default | Description |
-|-----|------|---------|-------------|
-| authPolicies | list | `[]` |  |
-| rateLimitPolicies | list | `[]` |  |
+| authPolicies | list | `[]` | Authentication and authorization at the gateway. Authorino checks the request before it reaches an application, so an application behind the gateway does not implement its own login.  enforcement defaults to "overrides", which a route-level policy cannot replace. Use "defaults" only where a tenant is meant to be able to swap it.  authPolicies:   - name: oac-gateway-sso     namespace: oac-gateway     targetRef:       kind: Gateway       name: oac-gateway     authentication:       moc-sso:         jwt:           # Exactly the iss claim of the tokens, not the discovery URL.           issuerUrl: https://keycloak.apps.<hub>.<baseDomain>/realms/moc     authorization:       in-a-group:         patternMatching:           patterns:             - selector: auth.identity.groups               operator: incl               value: open-accelerator-admins |
+| rateLimitPolicies | list | `[]` | Rate limits. A limit without counters is a total for the whole target; add a counter expression for a per-client limit. See the notes in templates/ratelimitpolicies.yaml -- in particular that Limitador counts in memory, so more than one replica multiplies every limit.  rateLimitPolicies:   - name: oac-gateway-default     namespace: oac-gateway     targetRef:       kind: Gateway       name: oac-gateway     limits:       per-client:         rates:           - limit: 300             window: 1m         counters:           - expression: request.headers["x-forwarded-for"] |
