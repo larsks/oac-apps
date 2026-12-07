@@ -44,4 +44,11 @@ and Limitador packages are not, so the source must stay redhat-operators.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| gateways | list | `[]` | Gateways to put behind the cluster's existing router: each gets a ClusterIP Service (no new IP, NodePort or DNS) and a reencrypt Route for its hostname. A reencrypt Route, unlike passthrough, lets the router add the client's address in X-Forwarded-For, so per-client rate limits work.    - name: api-gw                 # Gateway name     namespace: my-project        # must exist; HTTPRoutes there can attach     hostname: api.apps.<cluster>.<baseDomain>   # under the router's wildcard |
+| gateways | list | `[]` | Gateways to put behind the cluster's existing router: each gets a ClusterIP Service (no new IP, NodePort or DNS) and a reencrypt Route for its hostname. A reencrypt Route, unlike passthrough, lets the router add the client's address in X-Forwarded-For, so per-client rate limits work.    - name: api-gw                 # Gateway name     namespace: my-project        # HTTPRoutes there can attach     createNamespace: true        # omit if something else owns the namespace     hostname: api.apps.<cluster>.<baseDomain>   # under the router's wildcard |
+
+### Other Values
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| authPolicies | list | `[]` |  |
+| rateLimitPolicies | list | `[]` |  |
