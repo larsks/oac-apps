@@ -168,6 +168,9 @@ double braces in command examples, for example:
 
 ## Regenerating
 
+The script needs helm-docs 1.15 or newer; older versions do not have the
+`-r` (`--sort-sections-order`) flag. On macOS: `brew install helm-docs`.
+
 Run the chart documentation script after changing `values.yaml`, the gotmpl, or
 `Chart.yaml`:
 
@@ -181,7 +184,7 @@ Use `--chart` to limit the run:
 scripts/chart-docs.sh generate --chart quay
 ```
 
-Before committing, run the same check CI uses:
+Before committing, check that the generated files are current:
 
 ```bash
 scripts/chart-docs.sh check
@@ -191,6 +194,10 @@ scripts/chart-docs.sh check
 the generated `README.md` with the values, gotmpl, or `Chart.yaml` change. The
 script runs helm-docs with `-s file -r file`; set `HELM_DOCS` if the binary is
 not on `PATH`.
+
+helm-docs warns that `values.yaml` is missing for `namespace-guardrails`,
+`no-self-provisioners` and `operator-library`. Those charts have no
+values, so they are skipped; the warnings are expected.
 
 Tab completion for subcommands, flags, and chart names:
 
