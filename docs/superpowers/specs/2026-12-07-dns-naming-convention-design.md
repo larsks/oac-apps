@@ -277,6 +277,46 @@ cluster, in this order:
   is almost certainly a naming mistake.
 - Confirm the chart still builds and the full existing test suite / CI passes.
 
+## Downstream opportunity: simplifying moc-aws Route53 management
+
+This convention's regularity has a second payoff outside this repo, in
+`moc-aws` (the Terraform that owns the actual Route 53 zones and the IAM
+policies `external-dns`/`cert-manager` use to write to them). Today
+`hosted-zones.tf`, `external-dns-policies.tf`, and `cert-manager-policies.tf`
+each hand-roll one entry per hub/cluster, directly reflecting the irregular
+shapes this spec replaces — e.g. `compliant-dev-infra` alone needs three
+separate delegated zones (`nist.int.massopen.cloud`, `hcp.nist.int.massopen.cloud`,
+`hcp-int.nist.int.massopen.cloud`) plus a matching `external_dns_policy_*`
+module per zone and a `cert_manager_policy_*` map entry per cluster, each
+spelling out the full domain string by hand.
+
+Under this convention, the zone structure per environment collapses to at
+most two zones, both fully derivable from the environment name alone:
+
+- `<environment>.massopen.cloud` — covers the hub's own names *and* every
+  hosted cluster's `api`/`api-internal`/`*.apps` records (no delegation
+  needed; `<cluster>` is just a label under this one apex). A hub like
+  `compliant-dev-infra`, which has no externally-exposed hosted cluster, would
+  need no additional zone beyond this one and `hcp-int.hub.<environment>` —
+  eliminating `hcp.nist.int.massopen.cloud` entirely, not just renaming it.
+- `hcp-int.hub.<environment>.massopen.cloud` (+ `hcp-ext.hub.<environment>.massopen.cloud`
+  only if the hub has external exposure) — covers OAuth/Konnectivity/Ignition
+  for every hosted cluster on that hub via the single wildcard, as today.
+
+Because both zone names are mechanical functions of `<environment>` (and a
+boolean "has external exposure"), a generic Terraform module — `hub-cluster`
+or similar — could take just the environment name, the external-exposure
+flag, and the list of hosted cluster names, and derive the zones, the
+`external-dns` IAM policy (one zone each, not two), and the `cert-manager` IAM
+policy (one entry per cluster, name computed rather than hand-typed) without
+per-environment copy-paste. That would replace most of the hand-written
+content in `hosted-zones.tf`, `external-dns-policies.tf`, and
+`cert-manager-policies.tf`.
+
+This is a real simplification but a separate piece of work, in a separate
+repo with its own review process — noted here as a reason to value getting
+this convention right, not committed to as part of this spec.
+
 ## Out of scope
 
 - Firewall configuration for any service's external address. Whenever a
@@ -286,3 +326,6 @@ cluster, in this order:
 - A shared wildcard certificate for `*.hcp-ext.hub.<environment>` (same
   out-of-scope note as the original DNS design doc).
 - Reinstalling any existing hub to adopt the new `hub.<environment>` name.
+- Building the `moc-aws` `hub-cluster`/`hosted-cluster` Terraform module
+  described above. A candidate follow-up once this convention is adopted and
+  proven on at least one hub, tracked separately in `moc-aws`.
